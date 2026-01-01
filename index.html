@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mensaje Especial 🎆</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(270deg, #ff0080, #7928ca, #2afadf, #ff9a00);
+    background-size: 800% 800%;
+    animation: fondo 15s ease infinite;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes fondo {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.contenedor {
+    max-width: 800px;
+    padding: 40px;
+    background: rgba(0,0,0,0.35);
+    border-radius: 20px;
+    box-shadow: 0 0 25px rgba(255,255,255,0.3);
+}
+
+.mensaje {
+    font-size: 2em;
+}
+
+#inicio {
+    cursor: pointer;
+}
+
+video {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="contenedor" id="inicio" onclick="iniciar()">
+    <h1>👀 Toque aquí para comenzar</h1>
+    <p>(vale la pena 😏)</p>
+</div>
+
+<div class="contenedor" id="contenedor" style="display:none;">
+    <div class="mensaje" id="contenido"></div>
+</div>
+
+<video id="video" src="rickroll.mp4" playsinline></video>
+
+<script>
+const mensajes = [
+    "✨ Hola we, tómese un momento para leer esto…",
+    "Este mensaje no aparece de golpe.",
+    "Cada palabra tiene su tiempo, como los buenos recuerdos.",
+    "WE LE RECUERDO QUE PERDIMOS EL RETO DE DICIEMBRE 😥😫",
+    "Será en otro año we",
+    "JAJAJJAJA me puse sentimental",
+    "Otra cosa we",
+    "Y mi tamal???????",
+    "Nuestra rachita tiene 219 días JAJJAJA",
+    "We",
+    "Me debe 10 pesitos JAJAJJAJAJA",
+    "MIRA LO QUE TE HICE WE 😈",
+    ".....",
+    "Cargando...",
+];
+
+const mensajeFinal = `
+🌟 Feliz Año Nuevo 🌟<br><br>
+Gracias por su amistad we!!!,<br>
+por cada risa y cada codigo compilado<br><br>
+Que este nuevo año venga con salud,<br>
+alegrías y más momentos juntos 🎆
+`;
+
+let index = 0;
+const contenido = document.getElementById("contenido");
+const contenedor = document.getElementById("contenedor");
+const inicio = document.getElementById("inicio");
+const video = document.getElementById("video");
+
+function iniciar() {
+    inicio.style.display = "none";
+    contenedor.style.display = "block";
+    mostrarMensaje();
+}
+
+function mostrarMensaje() {
+    contenido.innerHTML = mensajes[index];
+    index++;
+
+    if (index < mensajes.length) {
+        setTimeout(mostrarMensaje, 3500);
+    } else {
+        setTimeout(mostrarVideo, 3500);
+    }
+}
+
+function mostrarVideo() {
+    contenedor.style.display = "none";
+    video.style.display = "block";
+
+    video.muted = false;
+    video.play();
+
+    if (video.requestFullscreen) {
+        video.requestFullscreen();
+    }
+
+    video.onended = () => {
+        video.style.display = "none";
+        document.exitFullscreen?.();
+        contenedor.style.display = "block";
+        contenido.innerHTML = mensajeFinal;
+    };
+}
+</script>
+
+</body>
+</html>
+
+<!-- HOLISSS JAJJAJJAJAJAJA 😊 -->
